@@ -547,8 +547,9 @@ EXCLUDE_RE = re.compile(
     r"f(all(in[g'’]?|s)?|ell)|lost|paris|s(o|tone)|i['’]?m( (always|not))?|"
     r"you( a|['’])re) in|"
     # - "Destination: Love Live" (album by The Make-Up)
+    # - "Divine Love" live
     # - does not/doesn't love live [something]
-    r"d(estination:?|o(es)?( not|n['’]t))|"
+    r"d(estination:?|ivine|o(es)?( not|n['’]t))|"
     # - "Dream Love" live (song by Yoko Ono) but not "my/BanG Dream Love Live"
     r"(?<!BanG )(?<!my )dream|"
     # - eat love live
