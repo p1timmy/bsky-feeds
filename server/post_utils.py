@@ -4,7 +4,7 @@ from typing import Any
 from atproto import models
 from atproto_client.models.dot_dict import DotDict
 
-TWEET_URL_RE = re.compile(r"^https?://(x|twitter).com/\w+/status/[0-9]+.*$")
+TWEET_URL_RE = re.compile(r"^https?://(x|(fx)?twitter).com/\w+/status/[0-9]+.*$")
 YOUTUBE_URL_RE = re.compile(r"^https?://(([a-z]+\.)?youtube\.com|youtu\.be)/.+$")
 SPOTIFY_URL_RE = re.compile(
     r"^https?://open.spotify.com/((intl-[a-z]+/)?(album|track)|s)/[A-Za-z0-9]+[A-Za-z0-9]"
