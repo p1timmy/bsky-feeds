@@ -30,7 +30,7 @@ LOVELIVE_RE = re.compile(
     r"l(ieder|ovelive\b)|"
     r"m(aybe|e(mes?|ntion(ed)?|rch(andise)?|troidvania)|o(ots|vies?)|vs?)\b|"
     r"n(esoberis?|i(ji(gasaki)?|ght\b))|"
-    r"o(c(g|s?\b)|mf?g|omf(ie)?s?|p\b|r(?! die)\b|s(his?|t)|taku|utfits?|va\b)|"
+    r"o(c(g|s?\b)|mf?g|omf(ie)?s?|p\b|s(his?|t)|taku|utfits?|va\b)|"
     r"p(ins?\b|hotoshoots?|l(aylist|ush(ies?)?))|"
     r"re(ferenc(es?|ia)|watch)|"
     r"s(c(hool ?idol|reen ?shots?\b)|e(ction|ries|iyuus?)|hips?\b|ip([^a-z]|\b)|ky|"
@@ -459,8 +459,9 @@ EXCLUDE_RE = re.compile(
     # - "Barbed Wire Love" live (song by Stiff Little Fingers)
     # - "Black Love" live
     # - "Blind Love" live (different songs by different artists)
+    # - "Bold as Love" live (song by John Mayer)
     # - "Bye Bye Love" live (usually song by The Everly Brothers or Simon & Garfunkel)
-    r"b(aby|arbed wire|l(ack|ind)|ye bye)|"
+    r"b(aby|arbed wire|l(ack|ind)|old as|ye bye)|"
     # - stuff ending with "it's love live":
     #   - "Because It's Love" live (song by The Kelly Family)
     #   - "When It's Love" live (song by Van Halen)
@@ -618,6 +619,7 @@ EXCLUDE_RE = re.compile(
     #   - learn/want(ed/ing) to love live [something]
     #   - "Love to Love" live (usually song by UFO)
     #   - "Made to Love" live (song by Xiao Zhan)
+    #   - need to love live (sometimes typo of "need to love life")
     #   - reason(s) to love live [something]
     #   - "Slave to Love" live (song by Bryan Ferry)
     #   - "Somebody to Love" live (usually song by Queen or Jefferson Airplane or any
@@ -625,7 +627,7 @@ EXCLUDE_RE = re.compile(
     #   - taught/teach(ing) me to love live (sometimes typo of "taught/teach(ing) me
     #     to love life")
     #   - what's/what is not to love live
-    r"(goodbye|how|(learn|want)(ed|ing)?|love|made|reasons?|s(lave|omebody)|"
+    r"(goodbye|how|(learn|want)(ed|ing)?|love|made|need|reasons?|s(lave|omebody)|"
     r"t(aught|each(ing)?) me|what(['’]| i)?s not) to|"
     # - (that) I('d) love live [something] (all other cases not caught by the Great "I
     #   love live [something]" Hoarde pattern)
@@ -783,15 +785,15 @@ EXCLUDE_RE = re.compile(
     # love love [something]" but not "(and) love live album/all (at/the)/also/always/
     # and/[plural word] are/as/auf/being/but/can/c'est/could/did/does(n't)/doing/don't/
     # et/foi/gets/going/gone/got/hates/here/I/if/in/is(t)/I'll/I'm/just/kinda/kind of/
-    # made/make(s)/making/may [be/have/not]/music [is/was]/needs/never/not/on/*ly/
-    # please/siempre/should/song(s)/still/there/things/tries/tried/UR ... card(s)/was/
-    # what/will/with/would/y"
+    # made/make(s)/making/may [be/have/not]/music [is/was]/needs/never/not/on/or/*ly/
+    # please/siempre/should/song(s)/still/tends/there/things/tries/tried/UR ... card(s)/
+    # was/what/will/with/would/y"
     r"(([^\w\s:]+? *|^)(and )?(love )+live[\"'”’]?(?! (a(nd|s|uf|l(bum|so|ways|"
     r"l(?! (of|(?!(the|at) )[\w ]+\.))))|\w+ are|b(eing|ut)|c(an|e['’]st)|[csw]ould|"
     r"[dg]oing|d(id|o(es(n['’]?t)?|n['’]?t))|et|foi|g(ets|one)|[gn]ot|hates|just|"
-    r"i([f'’]|n(?!(?-i: [A-Z]\w+))|st?)?|kind(a| of)|ne(eds|ver)|on|t?h(ere|ings?)|"
+    r"i([f'’]|n(?!(?-i: [A-Z]\w+))|st?)?|kind(a| of)|ne(eds|ver)|o[nr]|t?h(ere|ings?)|"
     r"m(a(de|k(es?|ing)|y( ?be| (have|not)))|usic (i|wa)s)|s(iempre|ongs?|till)|"
-    r"[a-z]{2,}ly|please|ur .*?cards?|trie[ds]|w(as|hat|i(ll|th))|y)\b)|"
+    r"[a-z]{2,}ly|please|ur .*?cards?|t(ends|rie[ds])|w(as|hat|i(ll|th))|y)\b)|"
     r"([^\w\s'’,:]+? +|^)(love )+live,)"
     r"( #?[a-z\-'’\u00C0-\u024F\u1E00-\u1EFF]+| [0-9]+)+ ?([^\w ]|$)|"
     # "love love live(r)" at beginning of sentence
@@ -806,6 +808,8 @@ EXCLUDE_RE = re.compile(
     # - my ... in love live in (typo of "my ... in law live in")
     # - who live in love live (1 John 4:16)
     r"\b(in|ma?y) love live in\b|"
+    # my ... love live to
+    r"\bmy (\w+ )?love live to\b|"
     # - my love live is/was (typo of "my love life is/was")
     r"\bmy love live (i|wa)s\b|"
     # her/his/our/their/who(se)/yet/[name]'s ... (and) love live in/on/with
@@ -967,7 +971,8 @@ FAKE_SUKUSTA_SUKUMYU_RE = re.compile(
     r"スクスタ(ン[ドプ]|イル|ッフ|ート)"
 )
 FAKE_GKSS_RE = re.compile(
-    r"youtu\.be/\w*gkss|forsch|(crash and|(?-i:[A-Z][a-z]+[a-z])) burn|gkss match cup",
+    r"youtu\.be/\w*gkss|forsch|(crash and|(?-i:[A-Z][a-z]+[a-z])) burn|"
+    r"gkss (match cup|l(imite|t)d\b)",
     re.IGNORECASE,
 )
 # Mostly phrases with katakana before リンクラ
@@ -975,7 +980,8 @@ FAKE_RINKURA_RE = re.compile(
     r"[\u30a1-\u30fa]ー?リンクラ|リンクラ(イ[^ク]|ベル|ブ(?!レード)|[スッボ])"
 )
 FAKE_LTTF_RE = re.compile(
-    r"[a-z0-9_#]lttf|lttf[a-z0-9_]|youtu(\.be/|be\.com/watch\?v=)\w*lttf\w*",
+    r"[a-z0-9_#]lttf|lttf[a-z0-9_]|youtu(\.be/|be\.com/watch\?v=)\w*lttf\w*|"
+    r"lttf tigers",
     re.IGNORECASE,
 )
 FAKE_AI_SCREAM_RE = re.compile(
