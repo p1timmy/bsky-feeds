@@ -997,8 +997,9 @@ BAD_KEYWORDS_RE = re.compile(
     r"MAGAs?\b|netanyahu|R(epublicans?|FK)|trumps?\b|uspolitics)|"
     # Gaza war victim fundraiser spam
     r"a(b(ed|delfattah)|mal\b)|ABD-GFM|GFM-ABD|mahmo?u?d|even (\$5|5 dollars)|"
-    r"chuffed\.org|tinyurl\.com/[\w\-]*(a(boamro|moon)|moh)|^Hi \S+\n.+\n@[a-z]+\.|"
+    r"chuffed\.org|tinyurl\.com/[\w\-]*(a(boamro|moon)|moh)|"
     r"^(H(ey|i|ello)|True) .+?(\n+|, ).+(pi?n+e?d ?post|Donate, )\b|"
+    r"^Hi \S+\n.+\n@[a-z0-9\-]+\.|\b, @([a-z0-9\-]+\.)+[a-z]+ \u2014\n|"
     # Jel Kawasaki bot posts
     r"\[商品リンク\]|"
     # "Buy Anything From Amazon" spam
